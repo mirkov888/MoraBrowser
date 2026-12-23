@@ -11,21 +11,25 @@ Status meanings: Planned = not implemented; In progress = actively being built; 
 - [x] Add GitHub Actions checks for formatting, compile, Clippy, and tests.
 - [x] Add the default Tauri application icon at src-tauri/icons/icon.png.
 - [ ] Generate and commit Cargo.lock.
-- [ ] Verify CI build and tests on GitHub Actions after the icon-path fix.
+- [x] CI build and tests passed after the icon-path fix.
 - [ ] Verify desktop launch on Debian 12 + XFCE.
 
 ## Phase 1 — Actual browsing
-- [ ] Integrate a real Linux WebKitGTK renderer into the browser window.
-- [ ] Implement safe URL parsing and navigation.
-- [ ] Back, forward, reload, stop, and loading/error states.
-- [ ] External scheme and popup policy.
-- [ ] Keyboard shortcuts and accessible controls.
+- [x] Add a Linux child webview backed by Tauri/Wry and system WebKitGTK (X11 target).
+- [x] Implement HTTP/HTTPS URL normalization and validation.
+- [x] Implement basic back, forward, reload, and start-page controls.
+- [x] Add page-load and title events.
+- [x] Deny popup requests and browser permission requests by default.
+- [ ] Verify new implementation in GitHub CI.
+- [ ] Manual X11 test of navigation, redirects, resize, and error behavior.
+- [ ] Runtime test proving remote pages cannot invoke privileged app commands.
+- [ ] Design a Wayland-compatible embedding strategy.
 
 ## Phase 2 — Multi-tab browsing
 - [ ] Create, close, and switch real tabs.
 - [ ] Tab titles and loading indicators.
 - [ ] Session restore (opt-in).
-- [ ] Popup handling and per-tab lifecycle.
+- [ ] Popup routing and per-tab lifecycle.
 
 ## Phase 3 — Local browser features
 - [ ] Bookmarks.

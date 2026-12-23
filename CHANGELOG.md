@@ -1,20 +1,19 @@
 # Changelog
 
-All notable changes to Mora Browser are documented here.
+## Unreleased — Phase 1 renderer integration
 
-## Unreleased
+- Added a Linux X11 child webview using Tauri/Wry and the system WebKitGTK renderer.
+- Added Rust URL normalization and HTTP/HTTPS-only navigation validation.
+- Added DuckDuckGo search handling for plain-text queries.
+- Connected back, forward, reload, and home controls.
+- Added page-load and document-title events.
+- Denied popup and browser permission requests until explicit browser UI exists.
+- CI and interactive X11 verification are pending.
 
-### Added
-- Initial Tauri 2 and Rust application scaffold.
-- Minimal dark start-page UI with a restrained purple accent.
-- Rust app-info command bridge and starter unit test.
-- GitHub Actions workflow for Rust formatting, compile checks, Clippy, and tests.
-- Debian 12 build and setup guide.
-- Initial 256×256 PNG application icon at src-tauri/icons/icon.png for Tauri context generation.
+## 0.1.0 — Initial scaffold
 
-### Fixed
-- Added the default icon file required by tauri::generate_context!() after CI Run #4 failed because the file was missing.
-
-### Notes
-- CI verification of the icon fix is pending.
-- No website renderer or real browsing functionality is included yet.
+- Added Tauri 2 + Rust desktop application shell.
+- Added a minimal dark start page with purple accent.
+- Added Rust application information bridge.
+- Added Debian 12 build documentation and GitHub Actions checks.
+- Added the initial Tauri application icon.

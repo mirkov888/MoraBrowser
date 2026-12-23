@@ -1,46 +1,47 @@
 # Architecture
 
-## Current scaffold
+## Current implementation
 
 ~~~text
 Mora Browser
-├── Tauri 2 desktop shell
+├── Tauri 2 desktop shell (trusted local UI)
 ├── Rust application core
-│   └── app_info command
+│   ├── URL normalization and validation
+│   ├── Navigation commands
+│   └── Renderer lifecycle commands
+├── Linux web-content child webview (WebKitGTK via Tauri/Wry)
+│   └── Untrusted HTTP(S) website content
 └── Local UI assets
     ├── HTML
     ├── CSS
     └── JavaScript
 ~~~
 
-The current start page is a local UI only. It does not render websites or navigate to entered addresses.
+On Linux, the website surface is a separate Tauri child webview. It is created below the browser chrome and hidden until a URL is submitted. Tauri/Wry uses the system WebKitGTK runtime on Linux; Rust is the application and policy layer, not the HTML rendering engine.
 
-## Planned browsing architecture
+**Platform limitation:** Tauri's child-webview API is marked unstable and Linux child webviews are currently supported on X11, not Wayland. The first implementation therefore targets Debian 12 + XFCE/X11. Wayland support needs a different embedding strategy and must not be assumed.
 
-The initial Linux renderer proposal is system WebKitGTK hosted in the desktop application. WebKitGTK renders web content; Rust owns application state, navigation policy, permissions, persistence, download coordination, and narrowly scoped commands.
+## Navigation policy
 
-A separate web-content surface must be isolated from privileged browser chrome. Do not expose arbitrary filesystem or shell access to websites. Validate all navigation targets and explicitly handle external schemes, popups, downloads, and permission requests.
+- Bare hostnames are normalized to HTTPS.
+- Text containing whitespace is submitted to DuckDuckGo as a search query.
+- Only HTTP and HTTPS URLs with a host are accepted.
+- Embedded URL credentials are rejected.
+- The webview navigation callback rechecks every top-level navigation and blocks non-HTTP(S) schemes.
+- New-window requests are denied for now; popup-to-tab routing is not implemented.
+- Browser permission requests are denied by default until per-site permission UI exists.
+- Back, forward, reload, and return-to-start-page are exposed through Rust commands.
 
-## Security requirements
+## Security boundary and remaining review
 
-- Treat all website content as untrusted.
-- Keep Tauri capabilities and IPC commands minimal and explicit.
-- Never expose arbitrary shell execution to website content.
-- Restrict filesystem access to app-owned storage and user-selected paths.
-- Require clear user intent for downloads and permission grants.
-- Separate private-session data from persistent profile storage.
-- Provide reliable controls to clear history, cookies, cache, and site data where supported.
-- Keep dependencies patched and review security advisories.
-- Do not promise complete fingerprinting protection or anonymity.
+Website content is untrusted. The child webview is a distinct webview label and receives no explicit remote capabilities in this repository. Do not add remote-origin IPC capabilities or expose filesystem, shell, or privileged browser commands to website origins. Tauri/Wry's internal IPC behavior for remote pages must be verified with a runtime security test before release; the navigation callback alone is not a complete security boundary.
+
+Downloads, popup routing, certificate-error UX, cookie controls, site-data clearing, private sessions, and per-site permission prompts are not implemented. Do not claim complete fingerprinting protection or anonymity.
 
 ## Performance requirements
 
-- Measure startup, idle memory, and multi-tab behavior before claiming improvements.
-- Avoid expensive work on the UI thread.
-- Defer nonessential tab initialization where supported.
-- Make memory-saving behavior reversible and avoid discarding unsaved user work.
-- Prefer system components only when packaging, security-update, and compatibility trade-offs are documented.
+Measure startup, idle memory, and multi-tab behavior before claiming improvements. Avoid expensive work on the UI thread and do not discard unsaved user work.
 
 ## Engine research
 
-Servo remains an experimental research option. Before adopting it, verify current embedding APIs, platform support, web compatibility, security maintenance, accessibility, and packaging. Maintain a working fallback until a replacement is proven.
+Servo remains an experimental research option. Evaluate embedding maturity, compatibility, security maintenance, accessibility, and packaging before adoption.
