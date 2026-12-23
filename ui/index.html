@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101016">
+  <meta name="description" content="Mora Browser — a private, focused browsing workspace.">
+  <title>Mora Browser</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="titlebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span class="brand-name">mora</span><span class="brand-product">BROWSER</span>
+      </div>
+      <div class="window-caption">A quieter place to browse</div>
+      <div class="titlebar-actions"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot close"></span></div>
+    </header>
+    <nav class="tab-strip" aria-label="Tabs">
+      <div class="tab active"><span class="tab-glyph">◈</span><span>New tab</span><span class="tab-close">×</span></div>
+      <button class="new-tab" type="button" aria-label="New tab" title="New tab">+</button>
+    </nav>
+    <section class="toolbar" aria-label="Navigation toolbar">
+      <div class="nav-actions">
+        <button class="tool-button" type="button" data-action="back" aria-label="Back">←</button>
+        <button class="tool-button" type="button" data-action="forward" aria-label="Forward">→</button>
+        <button class="tool-button" type="button" data-action="reload" aria-label="Reload">↻</button>
+      </div>
+      <form class="address-form" id="address-form">
+        <span class="lock-icon" aria-hidden="true">⌑</span>
+        <input id="address" type="text" autocomplete="off" spellcheck="false" placeholder="Search or enter an address" aria-label="Search or enter an address">
+        <button class="go-button" type="submit">Go <span>↗</span></button>
+      </form>
+      <div class="toolbar-actions">
+        <button class="tool-button" type="button" data-action="bookmark" aria-label="Bookmark">☆</button>
+        <button class="profile-button" type="button" aria-label="Profile">M</button>
+        <button class="menu-button" type="button" aria-label="Menu">•••</button>
+      </div>
+    </section>
+    <main class="start-page">
+      <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+      <section class="welcome">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR SPACE, YOUR RULES</div>
+        <div class="hero-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h1>Browse with<br><em>intention.</em></h1>
+        <p class="intro">A calmer, more private corner of the internet.<br>Built to stay out of your way.</p>
+        <form class="hero-search" id="hero-search">
+          <span class="search-icon">⌕</span>
+          <input id="hero-address" type="text" autocomplete="off" spellcheck="false" placeholder="Search or enter a website" aria-label="Search or enter a website">
+          <button type="submit" aria-label="Submit search">↗</button>
+        </form>
+        <div class="status-note"><span class="status-pulse"></span><span id="status-text">Application shell initialized</span></div>
+      </section>
+      <footer class="start-footer">
+        <span>DESIGNED FOR FOCUS</span><span id="app-version">MORA BROWSER · LOADING</span><span>PRIVACY FIRST <span class="footer-dot">●</span></span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
