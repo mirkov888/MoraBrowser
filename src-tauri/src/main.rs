@@ -67,7 +67,9 @@ fn navigate(app: tauri::AppHandle, input: String) -> Result<String, String> {
         let webview = app
             .get_webview(CONTENT_WEBVIEW)
             .ok_or_else(|| "The web renderer is unavailable. Use an X11 session.".to_owned())?;
-        webview.navigate(target.clone()).map_err(|e| e.to_string())?;
+        webview
+            .navigate(target.clone())
+            .map_err(|e| e.to_string())?;
         webview.show().map_err(|e| e.to_string())?;
         Ok(target.to_string())
     }
@@ -143,15 +145,14 @@ fn show_home(app: tauri::AppHandle) -> Result<(), String> {
 }
 
 fn main() {
-    let builder = tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![
-            app_info,
-            navigate,
-            go_back,
-            go_forward,
-            reload_page,
-            show_home
-        ]);
+    let builder = tauri::Builder::default().invoke_handler(tauri::generate_handler![
+        app_info,
+        navigate,
+        go_back,
+        go_forward,
+        reload_page,
+        show_home
+    ]);
 
     #[cfg(target_os = "linux")]
     let builder = builder.setup(|app| {
@@ -195,7 +196,10 @@ fn main() {
         let webview = window.add_child(
             content,
             tauri::LogicalPosition::new(0.0, 149.0),
-            tauri::LogicalSize::new(size.width as f64 / window.scale_factor()?, content_height.max(100.0)),
+            tauri::LogicalSize::new(
+                size.width as f64 / window.scale_factor()?,
+                content_height.max(100.0),
+            ),
         )?;
         webview.hide()?;
         Ok(())
@@ -230,7 +234,10 @@ mod tests {
     fn converts_search_phrases_to_search_urls() {
         let url = normalize_target("privacy browser").unwrap();
         assert_eq!(url.host_str(), Some("duckduckgo.com"));
-        assert_eq!(url.query_pairs().find(|(key, _)| key == "q").unwrap().1, "privacy browser");
+        assert_eq!(
+            url.query_pairs().find(|(key, _)| key == "q").unwrap().1,
+            "privacy browser"
+        );
     }
 
     #[test]
