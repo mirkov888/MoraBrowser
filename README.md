@@ -1,53 +1,51 @@
 # Mora Browser
 
-A privacy-focused, performance-conscious desktop browser project built with a Rust application core.
+A privacy-focused, performance-conscious desktop browser project with a Rust application core.
 
-> **Project status:** planning / repository bootstrap. No browser implementation or release is claimed yet.
+> **Current status:** early application scaffold. The Tauri desktop shell and starter UI are in place; a website renderer and real browsing are not implemented yet.
 
 ## Vision
 
-Mora Browser aims to provide a clean, modern, minimal desktop browsing experience with strong privacy controls and efficient resource use. The initial target is **Debian 12 (Bookworm) with XFCE on Linux**.
+A clean, modern, minimal desktop browsing experience with strong privacy controls and efficient resource use. The initial development target is **Debian 12 (Bookworm) with XFCE on Linux**.
 
-## Planned technology
+## Technology
 
-- **Application/backend:** Rust
-- **Desktop shell:** Tauri 2
-- **Initial Linux web rendering:** system WebKitGTK WebView
-- **Local settings and metadata:** SQLite (when persistence is implemented)
-- **Build and CI:** Cargo and GitHub Actions
+- Application/backend: Rust
+- Desktop shell: Tauri 2
+- Initial Linux WebView plan: system WebKitGTK
+- Frontend: lightweight HTML, CSS, and JavaScript assets
+- Build and CI: Cargo and GitHub Actions
 
-### Important engine decision
+**Engine distinction:** Rust powers the application core, but the planned Linux WebView is WebKitGTK. Mora Browser is not currently a browser engine written entirely in Rust. Servo remains a research option, not an assumed production-ready renderer.
 
-The first implementation is planned to use WebKitGTK through Tauri. This means the browser UI and application logic can be developed in Rust, but web page rendering is provided by the system WebKit engine; Mora Browser is **not** initially a browser engine written entirely in Rust. A Servo-based engine can be evaluated later, but must not be presented as production-ready without compatibility and stability testing.
+## Current scaffold
 
-## Planned capabilities
+- Tauri 2 application configuration and Rust entry point.
+- Minimal dark desktop start page with a restrained purple accent.
+- Rust app-info command bridge and starter unit test.
+- GitHub Actions workflow for formatting, compile checks, Clippy, and tests.
+- Debian 12 dependency and build instructions.
 
-- Tabs, address/search bar, navigation controls, bookmarks and history
-- Downloads and private browsing
-- Tracker/ad blocking and cookie controls
-- DoH configuration and privacy settings
-- Resource-conscious tab lifecycle and optional memory-saving features
-- Dark, minimal interface with a restrained purple accent
-- Accessible keyboard navigation and configurable preferences
+The address bar is currently a UI placeholder. It does not navigate or transmit search text. Tabs, history, bookmarks, downloads, ad/tracker filtering, and private sessions are not implemented.
 
-Features are roadmap items until implemented and tested. See [ROADMAP.md](ROADMAP.md).
+## Build
 
-## Start here (especially for AI coding agents)
+See docs/BUILD_DEBIAN12.md for Debian 12 setup and run instructions.
 
-1. Read [AGENTS.md](AGENTS.md).
-2. Read [AI_CONTEXT.md](AI_CONTEXT.md).
-3. Read [CURRENT_STATE.md](CURRENT_STATE.md).
-4. Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-5. Check the latest commits and CI status before making changes.
+~~~bash
+cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check
+cargo check --manifest-path src-tauri/Cargo.toml
+cargo test --manifest-path src-tauri/Cargo.toml
+~~~
 
-## Development status
+## Project continuity
 
-The repository is currently documentation-first. The next step is to create the minimal Tauri 2 + Rust application scaffold, confirm Debian 12 build dependencies, and add CI before implementing browser features.
+AI agents and contributors must read AGENTS.md, AI_CONTEXT.md, CURRENT_STATE.md, ROADMAP.md, and docs/ARCHITECTURE.md before making changes.
 
-## Project rules
+## Principles
 
-- Do not claim a feature works until it has been built and tested.
-- Prefer small, reviewable commits and keep documentation in sync.
-- Do not silently remove existing functionality.
-- Never commit secrets, browsing data, cookies, tokens, or personal profiles.
-- Do not make destructive repository changes without explicit approval.
+- No undisclosed telemetry or analytics.
+- No account or cloud sync without explicit approval.
+- Treat all website content as untrusted.
+- Do not claim privacy, anonymity, performance, or security properties without evidence.
+- Never import or modify another browser's profile automatically.

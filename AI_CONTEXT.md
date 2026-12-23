@@ -2,91 +2,46 @@
 
 This file is the durable handoff document for any AI continuing this project. Keep it factual and update it as decisions evolve.
 
-## 1. Product identity
+## Product
+- Name: Mora Browser
+- Repository: https://github.com/mirkov888/MoraBrowser
+- Owner: mirkov888
+- Purpose: modern, minimal, privacy-focused desktop browser with a Rust application core.
+- Initial target: Debian 12 Bookworm + XFCE, Linux x86_64.
+- User communication preference: Indonesian; concise, direct explanations and practical commands.
 
-- **Name:** Mora Browser
-- **Repository:** https://github.com/mirkov888/MoraBrowser
-- **Owner:** mirkov888
-- **Purpose:** a modern, minimal, privacy-focused desktop browser with a Rust application core.
-- **Initial platform:** Debian 12 Bookworm + XFCE, x86_64 unless later expanded.
-- **User's preferred communication:** Indonesian; concise, direct explanations and practical commands are preferred.
+## Product direction
+Dark minimal interface, restrained purple accent, clean spacing and typography, responsive behavior, privacy by default, and resource-conscious design.
 
-## 2. Product direction
+Planned feature areas: tabs, navigation, address/search, bookmarks, history, downloads, private sessions, tracker/ad filtering, cookie controls, configurable DoH, and resource-aware tab lifecycle. These are goals until implemented and tested.
 
-The desired experience is modern, minimal, responsive, and resource-conscious. Visual direction: dark interface, subtle purple accent, clean spacing, clear typography, and restrained animation rather than heavy visual effects.
+## Current stack
+- Rust application core.
+- Tauri 2 desktop shell.
+- Lightweight HTML/CSS/JavaScript start-page assets.
+- Planned Linux website renderer: system WebKitGTK.
+- Cargo and GitHub Actions.
 
-Planned feature areas:
-- Core browsing: tabs, navigation, address/search, bookmarks, history, downloads, session restore.
-- Privacy: tracker/ad filtering, cookie controls, private windows, configurable DNS-over-HTTPS.
-- Performance: lazy tab initialization, optional sleeping tabs, resource-aware behavior.
-- Customization: dark theme and accent preferences.
-- Reliability: safe updates, tests, CI, and clear diagnostics.
+Important: Tauri's Linux WebView uses WebKitGTK for web rendering. Rust is the application/core language, not the website rendering engine. Servo is only a future research track until its current embedding maturity and compatibility are proven.
 
-These are goals, not completed functionality. Refer to ROADMAP.md and CURRENT_STATE.md for verified status.
+## Current implementation truth
+- Tauri 2 config, Rust entry point, app_info command, and starter unit test exist.
+- UI is a static start page. The address/search field intentionally does not send input or navigate.
+- No website renderer, real tabs, bookmarks, history, downloads, privacy filtering, DoH, or release package exists.
+- CI workflow is configured but has not yet been verified by a completed Actions run.
+- Cargo.lock is not yet committed; generate and commit it for reproducible dependency resolution.
 
-## 3. Technology and engine strategy
+## Durable decisions and constraints
+- No telemetry, analytics, account login, cloud sync, or data collection without explicit approval.
+- Never commit secrets, cookies, browsing history, downloads, tokens, or personal data.
+- Never modify or delete the user's Brave profile, cache, or data during cleanup or migration advice.
+- Never force-push, rewrite history, delete branches, or change repo settings without approval.
+- Do not claim features, compatibility, security, privacy, performance, or test results without evidence.
+- Keep Tauri capabilities and IPC narrow; treat website content as untrusted.
+- Private browsing must not be described as anonymity.
 
-Initial proposed stack:
-- Rust for application logic and native integration.
-- Tauri 2 for desktop application shell.
-- WebKitGTK system WebView for Linux web-page rendering.
-- SQLite for durable local metadata/settings if needed.
-- Cargo for builds; GitHub Actions for CI.
-
-**Critical technical distinction:** Tauri does not provide a browser engine. On Linux, its WebView uses WebKitGTK installed on the host. This is a practical route to a working first version, but web compatibility and engine versions depend on the host. A fully Rust-based rendering engine is not the initial plan. Servo may be investigated as a future experiment only after checking current maturity, APIs, embedding support, and compatibility.
-
-Do not switch to Chromium/CEF, Gecko, Servo, or another engine without documenting the reasons, licensing, binary size, security-update path, and compatibility impact.
-
-## 4. Target environment
-
-Known initial development target:
-- Debian 12 Bookworm
-- XFCE desktop
-- Linux x86_64
-- User values lightweight software and privacy.
-- Do not touch or delete the user's Brave browser profile, cache, or data when suggesting cleanup or migration steps.
-
-Do not assume other device details or installed dependencies. Verify them before giving commands.
-
-## 5. Product principles
-
-1. Privacy by default; no undisclosed telemetry.
-2. Minimal UI and low overhead.
-3. Secure handling of untrusted web content.
-4. Clear user control over permissions, cookies, downloads, and site data.
-5. No misleading claims about anonymity, fingerprint resistance, or security.
-6. Cross-AI continuity through repository documentation.
-7. User approval before destructive or externally visible changes.
-
-## 6. User decisions and open questions
-
-Confirmed:
-- A new dedicated repository named MoraBrowser was created by the user.
-- The user wants repository notes that let ChatGPT or a different AI continue without re-asking established context.
-- Rust is the requested primary programming language.
-
-Still open; do not silently decide:
-- Final product name/branding beyond Mora Browser.
-- Whether initial UI should use Tauri's web frontend or a native Rust GUI.
-- Whether the first release should target Linux only or include Windows/macOS.
-- Search provider and default search behavior.
-- Bookmark/history import policy.
-- Extension support (not assumed).
-- Sync/account features (not assumed; require explicit approval).
-- Exact ad/tracker filter sources and update policy.
-- Whether and how Servo should be evaluated.
-
-## 7. AI handoff checklist
-
-When starting a new session or switching AI:
-1. Open the repository's latest default branch.
-2. Read AGENTS.md, CURRENT_STATE.md, ROADMAP.md, this file, and docs/ARCHITECTURE.md.
-3. Inspect the latest commit and all current source files.
-4. Check GitHub Actions status.
-5. Verify which roadmap items are implemented in code and tests.
-6. Continue from the **Next task** in CURRENT_STATE.md unless the user gives a different instruction.
-7. At the end, update the handoff documents with verified facts.
-
-## 8. Current implementation truth
-
-At repository bootstrap, only project documentation is being established. No runnable browser, web renderer integration, ad blocker, tab manager, or release artifact should be claimed until committed and tested.
+## Mandatory continuation steps
+1. Read AGENTS.md, CURRENT_STATE.md, ROADMAP.md, this file, and docs/ARCHITECTURE.md.
+2. Inspect latest main commit, source tree, and Actions runs.
+3. Continue the Next task in CURRENT_STATE.md unless user gives a different instruction.
+4. Update CURRENT_STATE.md, ROADMAP.md, CHANGELOG.md, and architecture/context docs at each meaningful milestone.

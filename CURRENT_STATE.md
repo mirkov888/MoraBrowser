@@ -1,42 +1,48 @@
 # Current Project State
 
-> Update this file at the end of every meaningful development session. Keep it short, factual, and actionable.
+> Update after each meaningful development session. Keep claims tied to code and verified checks.
 
 ## Snapshot
 
-- **Project:** Mora Browser
-- **Repository:** https://github.com/mirkov888/MoraBrowser
-- **Default branch observed at bootstrap:** `main`
-- **Current phase:** Phase 0 — repository and project definition
-- **Implementation status:** Documentation bootstrap; application scaffold not yet verified/implemented.
-- **Latest verified build:** None
-- **Latest verified tests:** None
-- **Latest verified CI:** Not checked / no result recorded
+- Project: Mora Browser
+- Repository: https://github.com/mirkov888/MoraBrowser
+- Branch: main
+- Current commit: ac9329eaeffe50f928d05a85dc77b3911229505c
+- Phase: Phase 0 — application foundation
+- Implementation: Initial Tauri 2 + Rust shell and static start-page UI committed.
+- Latest verified build: Not yet run.
+- Latest verified tests: Not yet run.
+- Latest verified CI: Workflow added; no run result checked yet.
 
-## Established decisions
+## Implemented in source
 
-- Rust is the primary application/backend language.
-- Initial Linux target is Debian 12 Bookworm with XFCE.
-- Proposed first desktop shell is Tauri 2.
-- Proposed Linux WebView engine is system WebKitGTK.
-- The initial rendering engine is not written in Rust; Servo is only a possible future research direction.
-- Project must maintain AI handoff documentation for continuity across assistants.
+- Tauri 2 configuration and Rust application entry point.
+- Rust app_info command exposed to the local UI.
+- Minimal dark start-page shell with purple accent.
+- Address/search form explicitly reports that rendering is not connected and does not send entered text.
+- GitHub Actions workflow for rustfmt, cargo check, Clippy, and cargo test.
+- Debian 12 build guide.
 
-## Current blockers / risks
+## Not implemented
 
-- Confirm repository is otherwise empty before adding the application scaffold.
-- Confirm Tauri 2 and WebKitGTK dependencies and build instructions for Debian 12.
-- Choose and document the frontend/UI approach.
-- No feature has been implemented or tested yet.
+- Website rendering and real navigation.
+- Working tabs, bookmarks, history, downloads, private windows.
+- Cookie controls, tracker/ad blocking, DoH, or tab suspension.
+- Installer/package artifacts.
+
+## Checks and limitations
+
+- Source files and workflow were committed to main.
+- No local compiler/build/test execution was performed during this repository editing session.
+- CI is configured but its result must be inspected after the workflow runs.
+- Cargo.lock is not yet committed. CI currently does not use --locked, so Cargo can resolve dependencies; commit a lockfile before treating builds as reproducible.
 
 ## Next task
 
-Create a minimal Tauri 2 + Rust application scaffold, add reproducible Debian 12 setup/build instructions, and configure GitHub Actions for formatting, linting, tests, and a Linux build where feasible.
+Generate and commit src-tauri/Cargo.lock, inspect GitHub Actions results, and fix any dependency/configuration failures. Once the scaffold is green, begin actual Linux WebKitGTK renderer integration with a security review of navigation and external schemes.
 
 ## Session log
 
-### Repository bootstrap
-- Repository link supplied by user: https://github.com/mirkov888/MoraBrowser
-- Repository search confirmed a public repository named `mirkov888/MoraBrowser`, default branch `main`, size 0 at the time checked.
-- Project documentation bootstrap is being added.
-- No build or test result is claimed.
+### Initial application scaffold
+- Added Tauri 2 / Rust app shell, UI assets, CI workflow, and Debian 12 build guide.
+- No successful build or test is claimed.

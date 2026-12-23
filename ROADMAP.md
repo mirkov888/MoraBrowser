@@ -1,34 +1,36 @@
 # Mora Browser Roadmap
 
-Status meanings: **Planned** = not implemented; **In progress** = actively being built; **Implemented** = code exists; **Verified** = relevant checks and manual behavior have been tested. Do not mark an item Verified based only on source code existing.
+Status meanings: Planned = not implemented; In progress = actively being built; Implemented = code exists; Verified = relevant checks and manual behavior have been tested.
 
-## Phase 0 — Repository foundation
+## Phase 0 — Repository and application foundation
 - [x] Define product direction and initial target.
 - [x] Establish AI handoff and contribution instructions.
-- [ ] Add minimal Rust/Tauri 2 application scaffold.
-- [ ] Add Debian 12 build/setup guide.
-- [ ] Add GitHub Actions CI.
-- [ ] Verify clean build on Linux.
+- [x] Add minimal Tauri 2 + Rust application scaffold.
+- [x] Add lightweight desktop start-page UI.
+- [x] Add Debian 12 build/setup guide.
+- [x] Add GitHub Actions checks for formatting, compile, Clippy, and tests.
+- [ ] Generate and commit Cargo.lock.
+- [ ] Verify CI build and tests on GitHub Actions.
+- [ ] Verify desktop launch on Debian 12 + XFCE.
 
-## Phase 1 — Minimal browser shell
-- [ ] Launchable desktop application.
-- [ ] Address/search bar with safe URL handling.
-- [ ] Back, forward, reload, stop, home.
-- [ ] Single web view and basic navigation.
-- [ ] Loading and navigation error states.
+## Phase 1 — Actual browsing
+- [ ] Integrate a real Linux WebKitGTK renderer into the browser window.
+- [ ] Implement safe URL parsing and navigation.
+- [ ] Back, forward, reload, stop, and loading/error states.
+- [ ] External scheme and popup policy.
 - [ ] Keyboard shortcuts and accessible controls.
 
 ## Phase 2 — Multi-tab browsing
-- [ ] Create/close/switch tabs.
+- [ ] Create, close, and switch real tabs.
 - [ ] Tab titles and loading indicators.
-- [ ] Restore previous session (opt-in).
-- [ ] Basic popup and external-link policy.
+- [ ] Session restore (opt-in).
+- [ ] Popup handling and per-tab lifecycle.
 
 ## Phase 3 — Local browser features
 - [ ] Bookmarks.
 - [ ] Browsing history with clear controls.
 - [ ] Download manager with destination and confirmation behavior.
-- [ ] Private window/session with clear persistence boundaries.
+- [ ] Private window/session with explicit persistence boundaries.
 
 ## Phase 4 — Privacy controls
 - [ ] Per-site permissions and cookie controls.
@@ -36,12 +38,12 @@ Status meanings: **Planned** = not implemented; **In progress** = actively being
 - [ ] Filter update mechanism and integrity checks.
 - [ ] DNS-over-HTTPS configuration.
 - [ ] Clear site data controls.
-- [ ] Security review of navigation, downloads, permissions, and Tauri IPC.
+- [ ] Security review of navigation, downloads, permissions, and IPC.
 
 ## Phase 5 — Performance and polish
-- [ ] Resource-aware tab suspension (only where safe and supported).
-- [ ] Startup and memory profiling with reproducible methodology.
-- [ ] Minimal dark UI and purple accent.
+- [ ] Resource-aware tab lifecycle where safe and supported.
+- [ ] Reproducible startup, idle memory, and multi-tab profiling.
+- [ ] Minimal dark UI and purple accent refinement.
 - [ ] Reduced-motion and accessibility options.
 - [ ] Settings and diagnostics.
 
@@ -54,11 +56,10 @@ Status meanings: **Planned** = not implemented; **In progress** = actively being
 - [ ] Manual compatibility testing against common websites.
 
 ## Research track — Alternative rendering engines
-- [ ] Evaluate current Servo embedding maturity and API stability.
-- [ ] Compare web compatibility, security updates, maintenance, packaging, and performance.
-- [ ] Prototype only in a separate branch; do not destabilize the primary browser.
+- [ ] Evaluate current Servo embedding maturity, APIs, compatibility, security maintenance, and packaging.
+- [ ] Prototype only in an isolated branch.
 - [ ] Decide based on measured results, not the assumption that a Rust engine is automatically lighter or safer.
 
 ## Release policy
 
-A roadmap checkbox is not proof of completion. Link implementation commits, tests, and CI evidence in the relevant section when marking work implemented or verified.
+A roadmap checkbox is not proof of completion. Mark items Verified only with linked CI evidence and/or reproducible manual test results.

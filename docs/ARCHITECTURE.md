@@ -1,46 +1,32 @@
-# Architecture (Initial Proposal)
+# Architecture
 
-This document describes the intended initial architecture, not a claim that the components already exist.
+## Current scaffold
 
-## High-level design
-
-```text
-Mora Browser Desktop
-├── UI layer
-│   ├── Window chrome (tabs, toolbar, menus, settings)
-│   └── Tauri frontend assets
+~~~text
+Mora Browser
+├── Tauri 2 desktop shell
 ├── Rust application core
-│   ├── Application state and commands
-│   ├── Navigation policy and permission mediation
-│   ├── Bookmarks / history / downloads services
-│   ├── Privacy filter and settings services
-│   └── Persistence boundary
-├── Tauri 2 bridge
-└── Linux system WebView
-    └── WebKitGTK renders websites
-```
+│   └── app_info command
+└── Local UI assets
+    ├── HTML
+    ├── CSS
+    └── JavaScript
+~~~
 
-## Component boundaries
+The current start page is a local UI only. It does not render websites or navigate to entered addresses.
 
-### Rust core
-Owns privileged application behavior, validation, filesystem access, persistence, download coordination, and narrowly scoped UI commands. Keep command inputs validated and avoid exposing arbitrary filesystem or shell access to web content.
+## Planned browsing architecture
 
-### UI
-Owns presentation and user interaction. Keep the visual language minimal and responsive. The UI must not be treated as a security boundary.
+The initial Linux renderer proposal is system WebKitGTK hosted in the desktop application. WebKitGTK renders web content; Rust owns application state, navigation policy, permissions, persistence, download coordination, and narrowly scoped commands.
 
-### Web rendering
-The initial Linux renderer is the host's WebKitGTK WebView through Tauri. It is separate from the Rust application core. WebKitGTK version and behavior vary by distribution updates; document tested versions.
-
-### Persistence
-Use a dedicated application data directory and least-privilege file access. SQLite is the proposed store for bookmarks/history/settings if it is justified. Never import or modify another browser's profile automatically.
+A separate web-content surface must be isolated from privileged browser chrome. Do not expose arbitrary filesystem or shell access to websites. Validate all navigation targets and explicitly handle external schemes, popups, downloads, and permission requests.
 
 ## Security requirements
 
 - Treat all website content as untrusted.
 - Keep Tauri capabilities and IPC commands minimal and explicit.
 - Never expose arbitrary shell execution to website content.
-- Validate and normalize navigation targets; handle external schemes deliberately.
-- Restrict filesystem access to explicit user-selected paths and app-owned storage.
+- Restrict filesystem access to app-owned storage and user-selected paths.
 - Require clear user intent for downloads and permission grants.
 - Separate private-session data from persistent profile storage.
 - Provide reliable controls to clear history, cookies, cache, and site data where supported.
@@ -53,8 +39,8 @@ Use a dedicated application data directory and least-privilege file access. SQLi
 - Avoid expensive work on the UI thread.
 - Defer nonessential tab initialization where supported.
 - Make memory-saving behavior reversible and avoid discarding unsaved user work.
-- Prefer native/system components where they reduce packaging overhead, while documenting system dependency requirements.
+- Prefer system components only when packaging, security-update, and compatibility trade-offs are documented.
 
-## Future engine evaluation
+## Engine research
 
-Servo is a potential research direction, not a committed replacement. Before adopting it, verify current embedding APIs, platform support, web compatibility, security maintenance, accessibility, and packaging. Maintain a working fallback until a replacement is proven.
+Servo remains an experimental research option. Before adopting it, verify current embedding APIs, platform support, web compatibility, security maintenance, accessibility, and packaging. Maintain a working fallback until a replacement is proven.

@@ -1,13 +1,16 @@
 # Changelog
 
-All notable project changes are recorded here. This repository has not produced a browser release yet.
+All notable changes to Mora Browser are documented here.
 
 ## Unreleased
 
 ### Added
-- Initial project documentation and product direction.
-- AI-agent instructions and cross-assistant handoff protocol.
-- Initial roadmap and architecture strategy.
+- Initial Tauri 2 and Rust application scaffold.
+- Minimal dark start-page UI with a restrained purple accent.
+- Rust app-info command bridge and starter unit test.
+- GitHub Actions workflow for Rust formatting, compile checks, Clippy, and tests.
+- Debian 12 build and setup guide.
 
 ### Notes
-- No runnable application or browser feature is claimed at this stage.
+- No website renderer or real browsing functionality is included yet.
+- Build and test results are pending CI; no passing result is claimed.
