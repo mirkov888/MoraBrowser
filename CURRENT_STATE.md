@@ -7,12 +7,11 @@
 - Project: Mora Browser
 - Repository: https://github.com/mirkov888/MoraBrowser
 - Branch: main
-- Current commit: ac9329eaeffe50f928d05a85dc77b3911229505c
 - Phase: Phase 0 — application foundation
 - Implementation: Initial Tauri 2 + Rust shell and static start-page UI committed.
 - Latest verified build: Not yet run.
 - Latest verified tests: Not yet run.
-- Latest verified CI: Workflow added; no run result checked yet.
+- Latest CI: Run #2 was observed as pending; no job result is available yet.
 
 ## Implemented in source
 
@@ -20,7 +19,7 @@
 - Rust app_info command exposed to the local UI.
 - Minimal dark start-page shell with purple accent.
 - Address/search form explicitly reports that rendering is not connected and does not send entered text.
-- GitHub Actions workflow for rustfmt, cargo check, Clippy, and cargo test.
+- GitHub Actions workflow for rustfmt, cargo check, cargo build, Clippy, and cargo test.
 - Debian 12 build guide.
 
 ## Not implemented
@@ -34,8 +33,8 @@
 
 - Source files and workflow were committed to main.
 - No local compiler/build/test execution was performed during this repository editing session.
-- CI is configured but its result must be inspected after the workflow runs.
-- Cargo.lock is not yet committed. CI currently does not use --locked, so Cargo can resolve dependencies; commit a lockfile before treating builds as reproducible.
+- GitHub Actions run #2 was pending when last inspected; no successful result is claimed.
+- Cargo.lock is not yet committed. CI currently resolves dependencies without --locked; commit a lockfile before treating builds as reproducible.
 
 ## Next task
 
@@ -45,4 +44,5 @@ Generate and commit src-tauri/Cargo.lock, inspect GitHub Actions results, and fi
 
 ### Initial application scaffold
 - Added Tauri 2 / Rust app shell, UI assets, CI workflow, and Debian 12 build guide.
+- Added an explicit desktop build step to CI.
 - No successful build or test is claimed.
