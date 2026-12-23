@@ -9,8 +9,9 @@ Status meanings: Planned = not implemented; In progress = actively being built; 
 - [x] Add lightweight desktop start-page UI.
 - [x] Add Debian 12 build/setup guide.
 - [x] Add GitHub Actions checks for formatting, compile, Clippy, and tests.
+- [x] Add the default Tauri application icon at src-tauri/icons/icon.png.
 - [ ] Generate and commit Cargo.lock.
-- [ ] Verify CI build and tests on GitHub Actions.
+- [ ] Verify CI build and tests on GitHub Actions after the icon-path fix.
 - [ ] Verify desktop launch on Debian 12 + XFCE.
 
 ## Phase 1 — Actual browsing
