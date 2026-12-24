@@ -14,7 +14,7 @@ struct AppInfo {
     platform: &'static str,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Clone, Debug, Serialize)]
 struct PageLoadUpdate {
     url: String,
     phase: &'static str,
@@ -86,7 +86,7 @@ fn go_back(app: tauri::AppHandle) -> Result<(), String> {
     {
         app.get_webview(CONTENT_WEBVIEW)
             .ok_or_else(|| "The web renderer is unavailable.".to_owned())?
-            .go_back()
+            .eval("history.back();")
             .map_err(|e| e.to_string())
     }
     #[cfg(not(target_os = "linux"))]
@@ -102,7 +102,7 @@ fn go_forward(app: tauri::AppHandle) -> Result<(), String> {
     {
         app.get_webview(CONTENT_WEBVIEW)
             .ok_or_else(|| "The web renderer is unavailable.".to_owned())?
-            .go_forward()
+            .eval("history.forward();")
             .map_err(|e| e.to_string())
     }
     #[cfg(not(target_os = "linux"))]
@@ -118,7 +118,7 @@ fn reload_page(app: tauri::AppHandle) -> Result<(), String> {
     {
         app.get_webview(CONTENT_WEBVIEW)
             .ok_or_else(|| "The web renderer is unavailable.".to_owned())?
-            .reload()
+            .eval("location.reload();")
             .map_err(|e| e.to_string())
     }
     #[cfg(not(target_os = "linux"))]
@@ -156,14 +156,35 @@ fn main() {
 
     #[cfg(target_os = "linux")]
     let builder = builder.setup(|app| {
-        let window = app
-            .get_webview_window("main")
-            .expect("main application window must exist");
+        // Create a native window without an automatically attached webview,
+        // then attach the trusted browser chrome and untrusted site renderer
+        // as separate child webviews.
+        let window = tauri::Window::builder(app, "main")
+            .title("Mora Browser")
+            .inner_size(1280.0, 820.0)
+            .min_inner_size(880.0, 600.0)
+            .center()
+            .build()?;
         let app_handle = app.handle().clone();
+        let scale = window.scale_factor()?;
+        let size = window.inner_size()?;
+        let logical_width = size.width as f64 / scale;
+        let logical_height = size.height as f64 / scale;
+
+        let chrome = tauri::webview::WebviewBuilder::new(
+            "mora-chrome",
+            tauri::WebviewUrl::App("index.html".into()),
+        )
+        .auto_resize();
+        window.add_child(
+            chrome,
+            tauri::LogicalPosition::new(0.0, 0.0),
+            tauri::LogicalSize::new(logical_width, logical_height),
+        )?;
 
         let content = tauri::webview::WebviewBuilder::new(
             CONTENT_WEBVIEW,
-            tauri::WebviewUrl::External("about:blank".parse().expect("valid blank URL")),
+            tauri::WebviewUrl::External("https://example.com".parse().expect("valid URL")),
         )
         .auto_resize()
         .on_navigation(|url| {
@@ -191,15 +212,11 @@ fn main() {
             let _ = app_webview.emit("browser-title", title);
         });
 
-        let size = window.inner_size()?;
-        let content_height = (size.height as f64 / window.scale_factor()?) - 149.0;
+        let content_height = (logical_height - 149.0).max(100.0);
         let webview = window.add_child(
             content,
             tauri::LogicalPosition::new(0.0, 149.0),
-            tauri::LogicalSize::new(
-                size.width as f64 / window.scale_factor()?,
-                content_height.max(100.0),
-            ),
+            tauri::LogicalSize::new(logical_width, content_height),
         )?;
         webview.hide()?;
         Ok(())
